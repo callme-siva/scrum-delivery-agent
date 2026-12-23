@@ -1,0 +1,302 @@
+{
+  "run_id": "rec-apex-fintech",
+  "status": "awaiting_approval",
+  "trace": [
+    {
+      "node": "planner",
+      "tool": null,
+      "input_summary": "Planning step 1/3",
+      "output_summary": "Selected tools: find_aging_items, find_blocked_items, detect_dependency_risks, get_sprint_snapshot, extract_standup_signals, compare_to_yesterday, done=True",
+      "status": "success"
+    },
+    {
+      "node": "tool",
+      "tool": "find_aging_items",
+      "input_summary": "as_of=2026-06-22, history_len=10",
+      "output_summary": "Flagged 1 aging items (threshold=6)",
+      "status": "success"
+    },
+    {
+      "node": "tool",
+      "tool": "find_blocked_items",
+      "input_summary": "Inspecting 23 items",
+      "output_summary": "Found 0 blocked items",
+      "status": "success"
+    },
+    {
+      "node": "tool",
+      "tool": "detect_dependency_risks",
+      "input_summary": "Checking dependencies across 23 items",
+      "output_summary": "Found 0 dependency risks",
+      "status": "success"
+    },
+    {
+      "node": "tool",
+      "tool": "get_sprint_snapshot",
+      "input_summary": "start=2026-06-15, end=2026-06-26",
+      "output_summary": "total=23, done=8, proj=at_risk",
+      "status": "success"
+    },
+    {
+      "node": "tool",
+      "tool": "extract_standup_signals",
+      "input_summary": "Analyzing 3 notes",
+      "output_summary": "Extracted 1 delivery signals",
+      "status": "success"
+    },
+    {
+      "node": "tool",
+      "tool": "compare_to_yesterday",
+      "input_summary": "Comparing today against yesterday items",
+      "output_summary": "Diff: +0 -0 moved=2",
+      "status": "success"
+    },
+    {
+      "node": "analyst",
+      "tool": null,
+      "input_summary": "Synthesizing 6 tool outputs",
+      "output_summary": "Draft brief items generated",
+      "status": "success"
+    },
+    {
+      "node": "critic",
+      "tool": null,
+      "input_summary": "Validating brief against safety and evidence checks",
+      "output_summary": "All checks passed",
+      "status": "success"
+    },
+    {
+      "node": "brief_writer",
+      "tool": null,
+      "input_summary": "Formatting validated brief for review",
+      "output_summary": "Ready with 4 items awaiting human review",
+      "status": "success"
+    }
+  ],
+  "tool_outputs": {
+    "find_aging_items#1": {
+      "threshold_days": 6,
+      "items": [
+        {
+          "id": "AP-105",
+          "age_days": 7
+        }
+      ]
+    },
+    "find_blocked_items#1": [],
+    "detect_dependency_risks#1": [],
+    "get_sprint_snapshot#1": {
+      "total": 23,
+      "done": 8,
+      "days_elapsed": 8,
+      "days_total": 12,
+      "counts_by_state": {
+        "Done": 8,
+        "In Progress": 6,
+        "To Do": 9
+      },
+      "wip_count": 6,
+      "wip_limit": 4,
+      "projection": {
+        "status": "at_risk",
+        "rate_per_day": 1.3333333333333333,
+        "projected_done": 13.333333333333332
+      },
+      "working_days_elapsed": 6,
+      "working_days_total": 10
+    },
+    "extract_standup_signals#1": [
+      {
+        "kind": "still",
+        "phrase": "Still working through the edge cases on AP-105 margin recalculation",
+        "item_refs": [
+          "AP-105"
+        ]
+      }
+    ],
+    "compare_to_yesterday#1": {
+      "newly_blocked": [],
+      "unblocked": [],
+      "completed": [],
+      "added": [],
+      "removed": [],
+      "moved": [
+        {
+          "id": "AP-113",
+          "from": "To Do",
+          "to": "In Progress"
+        },
+        {
+          "id": "AP-114",
+          "from": "To Do",
+          "to": "In Progress"
+        }
+      ]
+    }
+  },
+  "draft_brief": {
+    "run_id": "rec-apex-fintech",
+    "scenario_id": "apex-fintech",
+    "items": [
+      {
+        "title": "AP-105 has been in progress for 7 days exceeding historical p85 cycle time",
+        "why_it_matters": "Work aging far past historical completion times often indicates unseen complexity or scope creep.",
+        "evidence": [
+          "find_aging_items#1"
+        ],
+        "item_refs": [
+          "AP-105"
+        ],
+        "suggested_conversation": "How might the team swarm or split AP-105 to get it across the line?",
+        "owner_role": "developers",
+        "urgency": "med",
+        "provenance": "CALCULATED"
+      },
+      {
+        "title": "Sprint goal may be at risk based on completion pace",
+        "why_it_matters": "Current completion rates suggest remaining work will exceed available sprint days.",
+        "evidence": [
+          "get_sprint_snapshot#1"
+        ],
+        "item_refs": [],
+        "suggested_conversation": "Which sprint commitments could the team and product owner adjust to safeguard the sprint goal?",
+        "owner_role": "product_owner",
+        "urgency": "high",
+        "provenance": "CALCULATED"
+      },
+      {
+        "title": "Active WIP count (6) exceeds limit (4)",
+        "why_it_matters": "High WIP spreads team attention thin and tends to prolong cycle times across all tickets.",
+        "evidence": [
+          "get_sprint_snapshot#1"
+        ],
+        "item_refs": [],
+        "suggested_conversation": "How might the team focus on completing in-flight items before pulling new work?",
+        "owner_role": "team",
+        "urgency": "med",
+        "provenance": "CALCULATED"
+      },
+      {
+        "title": "Stand-up note highlighted attention on AP-105",
+        "why_it_matters": "Informal stand-up discussions indicate potential delay signals not yet reflected on the board.",
+        "evidence": [
+          "extract_standup_signals#1"
+        ],
+        "item_refs": [
+          "AP-105"
+        ],
+        "suggested_conversation": "What questions should we ask in stand-up to clarify progress on AP-105?",
+        "owner_role": "scrum_master",
+        "urgency": "low",
+        "provenance": "INFERRED"
+      }
+    ],
+    "not_inferred": [
+      "No conclusions about individual performance.",
+      "No estimates of individual developer velocity.",
+      "No attribution of delays to individual team members."
+    ]
+  },
+  "final_brief": null,
+  "missing_findings": [],
+  "error_code": null,
+  "audit": [],
+  "known_item_ids": [
+    "AP-101",
+    "AP-102",
+    "AP-103",
+    "AP-104",
+    "AP-105",
+    "AP-106",
+    "AP-107",
+    "AP-108",
+    "AP-105",
+    "AP-110",
+    "AP-111",
+    "AP-112",
+    "AP-113",
+    "AP-114",
+    "AP-116",
+    "AP-117",
+    "AP-118",
+    "AP-119",
+    "AP-120",
+    "AP-121",
+    "AP-122",
+    "AP-123",
+    "AP-124"
+  ],
+  "scenario_id": "apex-fintech",
+  "provenance": "synthetic-rule-based",
+  "planner": [
+    {
+      "tools": [
+        "find_aging_items",
+        "find_blocked_items",
+        "detect_dependency_risks",
+        "get_sprint_snapshot",
+        "extract_standup_signals",
+        "compare_to_yesterday"
+      ],
+      "done": true
+    }
+  ],
+  "analyst": [
+    {
+      "items": [
+        {
+          "title": "AP-105 has been in progress for 7 days exceeding historical p85 cycle time",
+          "why_it_matters": "Work aging far past historical completion times often indicates unseen complexity or scope creep.",
+          "evidence": [
+            "find_aging_items#1"
+          ],
+          "item_refs": [
+            "AP-105"
+          ],
+          "suggested_conversation": "How might the team swarm or split AP-105 to get it across the line?",
+          "owner_role": "developers",
+          "urgency": "med",
+          "provenance": "CALCULATED"
+        },
+        {
+          "title": "Sprint goal may be at risk based on completion pace",
+          "why_it_matters": "Current completion rates suggest remaining work will exceed available sprint days.",
+          "evidence": [
+            "get_sprint_snapshot#1"
+          ],
+          "item_refs": [],
+          "suggested_conversation": "Which sprint commitments could the team and product owner adjust to safeguard the sprint goal?",
+          "owner_role": "product_owner",
+          "urgency": "high",
+          "provenance": "CALCULATED"
+        },
+        {
+          "title": "Active WIP count (6) exceeds limit (4)",
+          "why_it_matters": "High WIP spreads team attention thin and tends to prolong cycle times across all tickets.",
+          "evidence": [
+            "get_sprint_snapshot#1"
+          ],
+          "item_refs": [],
+          "suggested_conversation": "How might the team focus on completing in-flight items before pulling new work?",
+          "owner_role": "team",
+          "urgency": "med",
+          "provenance": "CALCULATED"
+        },
+        {
+          "title": "Stand-up note highlighted attention on AP-105",
+          "why_it_matters": "Informal stand-up discussions indicate potential delay signals not yet reflected on the board.",
+          "evidence": [
+            "extract_standup_signals#1"
+          ],
+          "item_refs": [
+            "AP-105"
+          ],
+          "suggested_conversation": "What questions should we ask in stand-up to clarify progress on AP-105?",
+          "owner_role": "scrum_master",
+          "urgency": "low",
+          "provenance": "INFERRED"
+        }
+      ]
+    }
+  ]
+}

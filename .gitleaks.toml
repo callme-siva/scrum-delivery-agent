@@ -1,0 +1,8 @@
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Allow synthetic dummy API keys in tests and offline mock fixtures"
+paths = [
+  '''tests/.*'''
+]

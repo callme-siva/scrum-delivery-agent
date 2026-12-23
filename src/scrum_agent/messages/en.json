@@ -1,0 +1,126 @@
+{
+  "_meta": {
+    "locale": "en",
+    "description": "Every user-facing message in the app. Edit wording here, never in components. Add a locale by copying this file (e.g. nl.json) with the same keys and the same {placeholders}."
+  },
+  "error.scenario_not_found": {
+    "title": "Scenario not found",
+    "detail": "The requested scenario '{scenario}' does not exist.",
+    "action": "Choose one of the available preset scenarios."
+  },
+  "error.run_not_found": {
+    "title": "Run not found",
+    "detail": "No run exists with id '{run_id}'.",
+    "action": "Start a new run or select an existing one."
+  },
+  "error.run_not_awaiting_approval": {
+    "title": "Run not awaiting approval",
+    "detail": "This run is not currently in the awaiting approval state.",
+    "action": "Review the current run state or start a new run."
+  },
+  "error.iteration_limit": {
+    "title": "Planning limit reached",
+    "detail": "The planner reached the limit of {max} iterations without finishing.",
+    "action": "Review the tool execution trace or try another scenario."
+  },
+  "error.output_invalid": {
+    "title": "The agent draft was not accepted",
+    "detail": "The checks refused it: {reason}.",
+    "action": "Run it again, or use the offline demo."
+  },
+  "error.decision_invalid": {
+    "title": "Invalid decision",
+    "detail": "The review decision could not be applied: {reason}.",
+    "action": "Correct the review decision and submit again."
+  },
+  "error.invalid_request": {
+    "title": "Invalid request",
+    "detail": "The request could not be read: {reason}.",
+    "action": "Send a JSON object with the documented fields and try again."
+  },
+  "error.origin_not_allowed": {
+    "title": "This website may not use the API",
+    "detail": "The request came from an address that is not on the allowed list.",
+    "action": "Add the web address to SCRUM_AGENT_CORS_ORIGINS and restart the API."
+  },
+  "error.key_missing": {
+    "title": "No API key added",
+    "detail": "Live AI needs your own key. Everything else works without one.",
+    "action": "Add a key, or keep using the offline demo."
+  },
+  "error.key_invalid": {
+    "title": "The provider rejected your key",
+    "detail": "{provider} said the key is not valid. Nothing was stored.",
+    "action": "Check the key and try again, or switch to the offline demo."
+  },
+  "error.provider_unavailable": {
+    "title": "The AI provider is unavailable",
+    "detail": "{provider} could not be reached.",
+    "action": "Retry later, or switch to the offline demo."
+  },
+  "error.provider_timeout": {
+    "title": "The AI took too long to answer",
+    "detail": "No answer from {provider} after {seconds} seconds.",
+    "action": "Retry, or switch to the offline demo."
+  },
+  "error.rate_limited": {
+    "title": "Too many requests",
+    "detail": "{provider} is limiting requests for this key right now.",
+    "action": "Wait a minute and retry, or switch to the offline demo."
+  },
+  "error.backend_not_configured": {
+    "title": "Live mode isn't set up here",
+    "detail": "This deployment has no backend address configured, so live requests can't be sent.",
+    "action": "Use the offline demo, or run the app locally."
+  },
+  "error.network_offline": {
+    "title": "The agent server did not answer",
+    "detail": "The app could not reach the server.",
+    "action": "Check that the server is running, or use the offline demo."
+  },
+  "error.ollama_local_only": {
+    "title": "Ollama works only locally",
+    "detail": "Ollama is only allowed on the computer that runs the server.",
+    "action": "Run the app locally to use Ollama, or pick another provider."
+  },
+  "error.unknown": {
+    "title": "Something went wrong",
+    "detail": "An unexpected error occurred.",
+    "action": "Retry, or reload the page."
+  },
+  "warning.synthetic_data": {
+    "title": "Synthetic test data",
+    "detail": "This scenario uses synthetic board data for demonstration purposes.",
+    "action": "Inspect the planted risks or explore other presets."
+  },
+  "warning.partial_data": {
+    "title": "Results are indicative",
+    "detail": "{done} of {total} answered, so results may change.",
+    "action": "Continue answering"
+  },
+  "empty.no_runs": {
+    "title": "No runs yet",
+    "detail": "Pick a sample sprint and start a run to observe the delivery agent.",
+    "action": "Select a scenario and click Run."
+  },
+  "empty.no_data": {
+    "title": "No data yet",
+    "detail": "Load a sample or add your own data. It stays in your browser.",
+    "action": "Explore a sample"
+  },
+  "info.nothing_is_final": {
+    "title": "Human approval required",
+    "detail": "Nothing the agent produces is final until a human approves, edits, or rejects each item.",
+    "action": "Review the items in the brief."
+  },
+  "toast.exported": {
+    "title": "Exported",
+    "detail": "{file} was downloaded.",
+    "action": ""
+  },
+  "toast.saved": {
+    "title": "Saved",
+    "detail": "Your changes are saved in this browser.",
+    "action": ""
+  }
+}

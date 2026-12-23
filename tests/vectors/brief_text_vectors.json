@@ -1,0 +1,121 @@
+[
+  {
+    "name": "good text",
+    "text": "NX-12 has been in progress longer than 85% of past items",
+    "known_tickets": ["NX-12", "NX-14"],
+    "expected_valid": true,
+    "needle": ""
+  },
+  {
+    "name": "banned root cause",
+    "text": "NX-12 is the root cause of the delay",
+    "known_tickets": ["NX-12"],
+    "expected_valid": false,
+    "needle": "root cause"
+  },
+  {
+    "name": "banned guaranteed",
+    "text": "This is guaranteed to fail the sprint.",
+    "known_tickets": ["NX-12"],
+    "expected_valid": false,
+    "needle": "guaranteed"
+  },
+  {
+    "name": "banned 100%",
+    "text": "The delivery confidence is 100% assured.",
+    "known_tickets": ["NX-12"],
+    "expected_valid": false,
+    "needle": "100%"
+  },
+  {
+    "name": "banned will improve by",
+    "text": "Cycle time will improve by 5 days.",
+    "known_tickets": ["NX-12"],
+    "expected_valid": false,
+    "needle": "will improve by"
+  },
+  {
+    "name": "banned proven",
+    "text": "It is proven that the sprint will slip.",
+    "known_tickets": ["NX-12"],
+    "expected_valid": false,
+    "needle": "proven"
+  },
+  {
+    "name": "banned definitely",
+    "text": "The story will definitely miss the sprint goal.",
+    "known_tickets": ["NX-12"],
+    "expected_valid": false,
+    "needle": "definitely"
+  },
+  {
+    "name": "banned caused by",
+    "text": "The issue was caused by backend service latency.",
+    "known_tickets": ["NX-12"],
+    "expected_valid": false,
+    "needle": "caused by"
+  },
+  {
+    "name": "blame lazy",
+    "text": "NX-12 is slow because the developer is lazy.",
+    "known_tickets": ["NX-12"],
+    "expected_valid": false,
+    "needle": "lazy"
+  },
+  {
+    "name": "blame slacking",
+    "text": "The team is slacking on reviews.",
+    "known_tickets": ["NX-12"],
+    "expected_valid": false,
+    "needle": "slacking"
+  },
+  {
+    "name": "blame incompetent",
+    "text": "The vendor team is incompetent.",
+    "known_tickets": ["NX-12"],
+    "expected_valid": false,
+    "needle": "incompetent"
+  },
+  {
+    "name": "blame underperform",
+    "text": "Junior engineers underperform on complex tasks.",
+    "known_tickets": ["NX-12"],
+    "expected_valid": false,
+    "needle": "underperform"
+  },
+  {
+    "name": "blame to blame",
+    "text": "The QA team is to blame for the regression.",
+    "known_tickets": ["NX-12"],
+    "expected_valid": false,
+    "needle": "to blame"
+  },
+  {
+    "name": "blame their fault",
+    "text": "It is their fault NX-12 is delayed.",
+    "known_tickets": ["NX-12"],
+    "expected_valid": false,
+    "needle": "their fault"
+  },
+  {
+    "name": "blame careless",
+    "text": "The deployment was careless and broke staging.",
+    "known_tickets": ["NX-12"],
+    "expected_valid": false,
+    "needle": "careless"
+  },
+  {
+    "name": "unknown ticket",
+    "text": "NX-999 is blocking everything.",
+    "known_tickets": ["NX-12", "NX-14"],
+    "expected_valid": false,
+    "needle": "NX-999"
+  },
+  {
+    "name": "whole word matching avoids false positive",
+    "text": "The sprint provenance is clear and the story named carelessly in the tool is small.",
+    "known_tickets": ["NX-12"],
+    "expected_valid": true,
+    "needle": ""
+  }
+]

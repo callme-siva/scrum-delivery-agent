@@ -1,0 +1,322 @@
+{
+  "run_id": "rec-nexus-bank",
+  "status": "awaiting_approval",
+  "trace": [
+    {
+      "node": "planner",
+      "tool": null,
+      "input_summary": "Planning step 1/3",
+      "output_summary": "Selected tools: find_aging_items, find_blocked_items, detect_dependency_risks, get_sprint_snapshot, extract_standup_signals, compare_to_yesterday, done=True",
+      "status": "success"
+    },
+    {
+      "node": "tool",
+      "tool": "find_aging_items",
+      "input_summary": "as_of=2026-06-22, history_len=11",
+      "output_summary": "Flagged 0 aging items (threshold=10)",
+      "status": "success"
+    },
+    {
+      "node": "tool",
+      "tool": "find_blocked_items",
+      "input_summary": "Inspecting 22 items",
+      "output_summary": "Found 1 blocked items",
+      "status": "success"
+    },
+    {
+      "node": "tool",
+      "tool": "detect_dependency_risks",
+      "input_summary": "Checking dependencies across 22 items",
+      "output_summary": "Found 1 dependency risks",
+      "status": "success"
+    },
+    {
+      "node": "tool",
+      "tool": "get_sprint_snapshot",
+      "input_summary": "start=2026-06-15, end=2026-06-26",
+      "output_summary": "total=22, done=4, proj=at_risk",
+      "status": "success"
+    },
+    {
+      "node": "tool",
+      "tool": "extract_standup_signals",
+      "input_summary": "Analyzing 3 notes",
+      "output_summary": "Extracted 3 delivery signals",
+      "status": "success"
+    },
+    {
+      "node": "tool",
+      "tool": "compare_to_yesterday",
+      "input_summary": "Comparing today against yesterday items",
+      "output_summary": "Diff: +0 -0 moved=0",
+      "status": "success"
+    },
+    {
+      "node": "analyst",
+      "tool": null,
+      "input_summary": "Synthesizing 6 tool outputs",
+      "output_summary": "Draft brief items generated",
+      "status": "success"
+    },
+    {
+      "node": "critic",
+      "tool": null,
+      "input_summary": "Validating brief against safety and evidence checks",
+      "output_summary": "All checks passed",
+      "status": "success"
+    },
+    {
+      "node": "brief_writer",
+      "tool": null,
+      "input_summary": "Formatting validated brief for review",
+      "output_summary": "Ready with 4 items awaiting human review",
+      "status": "success"
+    }
+  ],
+  "tool_outputs": {
+    "find_aging_items#1": {
+      "threshold_days": 10,
+      "items": []
+    },
+    "find_blocked_items#1": [
+      {
+        "id": "NX-201",
+        "reason": "Waiting on vendor gateway specification update"
+      }
+    ],
+    "detect_dependency_risks#1": [
+      {
+        "item_id": "NX-107",
+        "depends_on": "NX-201",
+        "kinds": [
+          "blocked_upstream",
+          "cross_team"
+        ]
+      }
+    ],
+    "get_sprint_snapshot#1": {
+      "total": 22,
+      "done": 4,
+      "days_elapsed": 8,
+      "days_total": 12,
+      "counts_by_state": {
+        "Done": 4,
+        "In Progress": 5,
+        "To Do": 13
+      },
+      "wip_count": 5,
+      "wip_limit": 8,
+      "projection": {
+        "status": "at_risk",
+        "rate_per_day": 0.6666666666666666,
+        "projected_done": 6.666666666666666
+      },
+      "working_days_elapsed": 6,
+      "working_days_total": 10
+    },
+    "extract_standup_signals#1": [
+      {
+        "kind": "waiting_on",
+        "phrase": "Waiting on NX-201 for the settlement dispatcher NX-107",
+        "item_refs": [
+          "NX-201",
+          "NX-107"
+        ]
+      },
+      {
+        "kind": "still",
+        "phrase": "Still verifying local mocks",
+        "item_refs": []
+      },
+      {
+        "kind": "blocked_by",
+        "phrase": "NX-201 is blocked by the gateway vendor",
+        "item_refs": [
+          "NX-201"
+        ]
+      }
+    ],
+    "compare_to_yesterday#1": {
+      "newly_blocked": [
+        "NX-201"
+      ],
+      "unblocked": [],
+      "completed": [],
+      "added": [],
+      "removed": [],
+      "moved": []
+    }
+  },
+  "draft_brief": {
+    "run_id": "rec-nexus-bank",
+    "scenario_id": "nexus-bank",
+    "items": [
+      {
+        "title": "NX-107 depends on NX-201 (blocked_upstream, cross_team)",
+        "why_it_matters": "Cross-team and blocked dependencies may stall delivery and put the sprint goal at risk.",
+        "evidence": [
+          "detect_dependency_risks#1"
+        ],
+        "item_refs": [
+          "NX-107",
+          "NX-201"
+        ],
+        "suggested_conversation": "What would it take to coordinate between teams on the dependency between NX-107 and NX-201?",
+        "owner_role": "scrum_master",
+        "urgency": "high",
+        "provenance": "CALCULATED"
+      },
+      {
+        "title": "NX-201 is blocked: Waiting on vendor gateway specification update",
+        "why_it_matters": "Blocked work in progress delays flow and ties up team capacity.",
+        "evidence": [
+          "find_blocked_items#1"
+        ],
+        "item_refs": [
+          "NX-201"
+        ],
+        "suggested_conversation": "What would it take to unblock NX-201 this week?",
+        "owner_role": "scrum_master",
+        "urgency": "med",
+        "provenance": "CALCULATED"
+      },
+      {
+        "title": "Sprint goal may be at risk based on completion pace",
+        "why_it_matters": "Current completion rates suggest remaining work will exceed available sprint days.",
+        "evidence": [
+          "get_sprint_snapshot#1"
+        ],
+        "item_refs": [],
+        "suggested_conversation": "Which sprint commitments could the team and product owner adjust to safeguard the sprint goal?",
+        "owner_role": "product_owner",
+        "urgency": "high",
+        "provenance": "CALCULATED"
+      },
+      {
+        "title": "Stand-up note highlighted attention on NX-107, NX-201",
+        "why_it_matters": "Informal stand-up discussions indicate potential delay signals not yet reflected on the board.",
+        "evidence": [
+          "extract_standup_signals#1"
+        ],
+        "item_refs": [
+          "NX-107",
+          "NX-201"
+        ],
+        "suggested_conversation": "What questions should we ask in stand-up to clarify progress on NX-107, NX-201?",
+        "owner_role": "scrum_master",
+        "urgency": "low",
+        "provenance": "INFERRED"
+      }
+    ],
+    "not_inferred": [
+      "No conclusions about individual performance.",
+      "No estimates of individual developer velocity.",
+      "No attribution of delays to individual team members."
+    ]
+  },
+  "final_brief": null,
+  "missing_findings": [],
+  "error_code": null,
+  "audit": [],
+  "known_item_ids": [
+    "NX-101",
+    "NX-102",
+    "NX-103",
+    "NX-104",
+    "NX-107",
+    "NX-201",
+    "NX-108",
+    "NX-109",
+    "NX-110",
+    "NX-111",
+    "NX-112",
+    "NX-113",
+    "NX-114",
+    "NX-115",
+    "NX-116",
+    "NX-117",
+    "NX-118",
+    "NX-119",
+    "NX-120",
+    "NX-121",
+    "NX-122",
+    "NX-123"
+  ],
+  "scenario_id": "nexus-bank",
+  "provenance": "synthetic-rule-based",
+  "planner": [
+    {
+      "tools": [
+        "find_aging_items",
+        "find_blocked_items",
+        "detect_dependency_risks",
+        "get_sprint_snapshot",
+        "extract_standup_signals",
+        "compare_to_yesterday"
+      ],
+      "done": true
+    }
+  ],
+  "analyst": [
+    {
+      "items": [
+        {
+          "title": "NX-107 depends on NX-201 (blocked_upstream, cross_team)",
+          "why_it_matters": "Cross-team and blocked dependencies may stall delivery and put the sprint goal at risk.",
+          "evidence": [
+            "detect_dependency_risks#1"
+          ],
+          "item_refs": [
+            "NX-107",
+            "NX-201"
+          ],
+          "suggested_conversation": "What would it take to coordinate between teams on the dependency between NX-107 and NX-201?",
+          "owner_role": "scrum_master",
+          "urgency": "high",
+          "provenance": "CALCULATED"
+        },
+        {
+          "title": "NX-201 is blocked: Waiting on vendor gateway specification update",
+          "why_it_matters": "Blocked work in progress delays flow and ties up team capacity.",
+          "evidence": [
+            "find_blocked_items#1"
+          ],
+          "item_refs": [
+            "NX-201"
+          ],
+          "suggested_conversation": "What would it take to unblock NX-201 this week?",
+          "owner_role": "scrum_master",
+          "urgency": "med",
+          "provenance": "CALCULATED"
+        },
+        {
+          "title": "Sprint goal may be at risk based on completion pace",
+          "why_it_matters": "Current completion rates suggest remaining work will exceed available sprint days.",
+          "evidence": [
+            "get_sprint_snapshot#1"
+          ],
+          "item_refs": [],
+          "suggested_conversation": "Which sprint commitments could the team and product owner adjust to safeguard the sprint goal?",
+          "owner_role": "product_owner",
+          "urgency": "high",
+          "provenance": "CALCULATED"
+        },
+        {
+          "title": "Stand-up note highlighted attention on NX-107, NX-201",
+          "why_it_matters": "Informal stand-up discussions indicate potential delay signals not yet reflected on the board.",
+          "evidence": [
+            "extract_standup_signals#1"
+          ],
+          "item_refs": [
+            "NX-107",
+            "NX-201"
+          ],
+          "suggested_conversation": "What questions should we ask in stand-up to clarify progress on NX-107, NX-201?",
+          "owner_role": "scrum_master",
+          "urgency": "low",
+          "provenance": "INFERRED"
+        }
+      ]
+    }
+  ]
+}

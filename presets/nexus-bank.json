@@ -1,0 +1,606 @@
+{
+  "scenario_id": "nexus-bank",
+  "organization": "Nexus Bank",
+  "provenance": "synthetic",
+  "sprint": {
+    "start": "2026-06-15",
+    "end": "2026-06-26",
+    "as_of": "2026-06-22",
+    "goal": "Deliver core payment switch migration and settlement API"
+  },
+  "history_cycle_days": [
+    3,
+    4,
+    4,
+    5,
+    5,
+    6,
+    6,
+    7,
+    8,
+    10,
+    12
+  ],
+  "wip_limit": 8,
+  "items": [
+    {
+      "id": "NX-101",
+      "title": "Payment switch interface module 1",
+      "team": "Alpha",
+      "type": "story",
+      "state": "Done",
+      "started": "2026-06-15",
+      "done": "2026-06-19",
+      "blocked": false,
+      "blocked_reason": null,
+      "links": []
+    },
+    {
+      "id": "NX-102",
+      "title": "Payment switch interface module 2",
+      "team": "Alpha",
+      "type": "story",
+      "state": "Done",
+      "started": "2026-06-15",
+      "done": "2026-06-19",
+      "blocked": false,
+      "blocked_reason": null,
+      "links": []
+    },
+    {
+      "id": "NX-103",
+      "title": "Payment switch interface module 3",
+      "team": "Alpha",
+      "type": "story",
+      "state": "Done",
+      "started": "2026-06-15",
+      "done": "2026-06-19",
+      "blocked": false,
+      "blocked_reason": null,
+      "links": []
+    },
+    {
+      "id": "NX-104",
+      "title": "Payment switch interface module 4",
+      "team": "Alpha",
+      "type": "story",
+      "state": "Done",
+      "started": "2026-06-15",
+      "done": "2026-06-19",
+      "blocked": false,
+      "blocked_reason": null,
+      "links": []
+    },
+    {
+      "id": "NX-107",
+      "title": "Core settlement dispatcher",
+      "team": "Alpha",
+      "type": "story",
+      "state": "In Progress",
+      "started": "2026-06-16",
+      "done": null,
+      "blocked": false,
+      "blocked_reason": null,
+      "links": [
+        {
+          "type": "depends_on",
+          "target": "NX-201"
+        }
+      ]
+    },
+    {
+      "id": "NX-201",
+      "title": "Vendor payment gateway connector",
+      "team": "Bravo",
+      "type": "story",
+      "state": "In Progress",
+      "started": "2026-06-16",
+      "done": null,
+      "blocked": true,
+      "blocked_reason": "Waiting on vendor gateway specification update",
+      "links": []
+    },
+    {
+      "id": "NX-108",
+      "title": "Ledger reconciliation job 8",
+      "team": "Alpha",
+      "type": "story",
+      "state": "In Progress",
+      "started": "2026-06-18",
+      "done": null,
+      "blocked": false,
+      "blocked_reason": null,
+      "links": []
+    },
+    {
+      "id": "NX-109",
+      "title": "Ledger reconciliation job 9",
+      "team": "Bravo",
+      "type": "story",
+      "state": "In Progress",
+      "started": "2026-06-18",
+      "done": null,
+      "blocked": false,
+      "blocked_reason": null,
+      "links": []
+    },
+    {
+      "id": "NX-110",
+      "title": "Ledger reconciliation job 10",
+      "team": "Alpha",
+      "type": "story",
+      "state": "In Progress",
+      "started": "2026-06-18",
+      "done": null,
+      "blocked": false,
+      "blocked_reason": null,
+      "links": []
+    },
+    {
+      "id": "NX-111",
+      "title": "Ledger reconciliation job 11",
+      "team": "Bravo",
+      "type": "story",
+      "state": "To Do",
+      "started": null,
+      "done": null,
+      "blocked": false,
+      "blocked_reason": null,
+      "links": []
+    },
+    {
+      "id": "NX-112",
+      "title": "Ledger reconciliation job 12",
+      "team": "Alpha",
+      "type": "story",
+      "state": "To Do",
+      "started": null,
+      "done": null,
+      "blocked": false,
+      "blocked_reason": null,
+      "links": []
+    },
+    {
+      "id": "NX-113",
+      "title": "Ledger reconciliation job 13",
+      "team": "Bravo",
+      "type": "story",
+      "state": "To Do",
+      "started": null,
+      "done": null,
+      "blocked": false,
+      "blocked_reason": null,
+      "links": []
+    },
+    {
+      "id": "NX-114",
+      "title": "Ledger reconciliation job 14",
+      "team": "Alpha",
+      "type": "story",
+      "state": "To Do",
+      "started": null,
+      "done": null,
+      "blocked": false,
+      "blocked_reason": null,
+      "links": []
+    },
+    {
+      "id": "NX-115",
+      "title": "Ledger reconciliation job 15",
+      "team": "Bravo",
+      "type": "story",
+      "state": "To Do",
+      "started": null,
+      "done": null,
+      "blocked": false,
+      "blocked_reason": null,
+      "links": []
+    },
+    {
+      "id": "NX-116",
+      "title": "Ledger reconciliation job 16",
+      "team": "Alpha",
+      "type": "story",
+      "state": "To Do",
+      "started": null,
+      "done": null,
+      "blocked": false,
+      "blocked_reason": null,
+      "links": []
+    },
+    {
+      "id": "NX-117",
+      "title": "Ledger reconciliation job 17",
+      "team": "Bravo",
+      "type": "story",
+      "state": "To Do",
+      "started": null,
+      "done": null,
+      "blocked": false,
+      "blocked_reason": null,
+      "links": []
+    },
+    {
+      "id": "NX-118",
+      "title": "Ledger reconciliation job 18",
+      "team": "Alpha",
+      "type": "story",
+      "state": "To Do",
+      "started": null,
+      "done": null,
+      "blocked": false,
+      "blocked_reason": null,
+      "links": []
+    },
+    {
+      "id": "NX-119",
+      "title": "Ledger reconciliation job 19",
+      "team": "Bravo",
+      "type": "story",
+      "state": "To Do",
+      "started": null,
+      "done": null,
+      "blocked": false,
+      "blocked_reason": null,
+      "links": []
+    },
+    {
+      "id": "NX-120",
+      "title": "Ledger reconciliation job 20",
+      "team": "Alpha",
+      "type": "story",
+      "state": "To Do",
+      "started": null,
+      "done": null,
+      "blocked": false,
+      "blocked_reason": null,
+      "links": []
+    },
+    {
+      "id": "NX-121",
+      "title": "Ledger reconciliation job 21",
+      "team": "Bravo",
+      "type": "story",
+      "state": "To Do",
+      "started": null,
+      "done": null,
+      "blocked": false,
+      "blocked_reason": null,
+      "links": []
+    },
+    {
+      "id": "NX-122",
+      "title": "Ledger reconciliation job 22",
+      "team": "Alpha",
+      "type": "story",
+      "state": "To Do",
+      "started": null,
+      "done": null,
+      "blocked": false,
+      "blocked_reason": null,
+      "links": []
+    },
+    {
+      "id": "NX-123",
+      "title": "Ledger reconciliation job 23",
+      "team": "Bravo",
+      "type": "story",
+      "state": "To Do",
+      "started": null,
+      "done": null,
+      "blocked": false,
+      "blocked_reason": null,
+      "links": []
+    }
+  ],
+  "yesterday": [
+    {
+      "id": "NX-101",
+      "title": "Payment switch interface module 1",
+      "team": "Alpha",
+      "type": "story",
+      "state": "Done",
+      "started": "2026-06-15",
+      "done": "2026-06-19",
+      "blocked": false,
+      "blocked_reason": null,
+      "links": []
+    },
+    {
+      "id": "NX-102",
+      "title": "Payment switch interface module 2",
+      "team": "Alpha",
+      "type": "story",
+      "state": "Done",
+      "started": "2026-06-15",
+      "done": "2026-06-19",
+      "blocked": false,
+      "blocked_reason": null,
+      "links": []
+    },
+    {
+      "id": "NX-103",
+      "title": "Payment switch interface module 3",
+      "team": "Alpha",
+      "type": "story",
+      "state": "Done",
+      "started": "2026-06-15",
+      "done": "2026-06-19",
+      "blocked": false,
+      "blocked_reason": null,
+      "links": []
+    },
+    {
+      "id": "NX-104",
+      "title": "Payment switch interface module 4",
+      "team": "Alpha",
+      "type": "story",
+      "state": "Done",
+      "started": "2026-06-15",
+      "done": "2026-06-19",
+      "blocked": false,
+      "blocked_reason": null,
+      "links": []
+    },
+    {
+      "id": "NX-107",
+      "title": "Core settlement dispatcher",
+      "team": "Alpha",
+      "type": "story",
+      "state": "In Progress",
+      "started": "2026-06-16",
+      "done": null,
+      "blocked": false,
+      "blocked_reason": null,
+      "links": [
+        {
+          "type": "depends_on",
+          "target": "NX-201"
+        }
+      ]
+    },
+    {
+      "id": "NX-201",
+      "title": "Vendor payment gateway connector",
+      "team": "Bravo",
+      "type": "story",
+      "state": "In Progress",
+      "started": "2026-06-16",
+      "done": null,
+      "blocked": false,
+      "blocked_reason": null,
+      "links": []
+    },
+    {
+      "id": "NX-108",
+      "title": "Ledger reconciliation job 8",
+      "team": "Alpha",
+      "type": "story",
+      "state": "In Progress",
+      "started": "2026-06-18",
+      "done": null,
+      "blocked": false,
+      "blocked_reason": null,
+      "links": []
+    },
+    {
+      "id": "NX-109",
+      "title": "Ledger reconciliation job 9",
+      "team": "Bravo",
+      "type": "story",
+      "state": "In Progress",
+      "started": "2026-06-18",
+      "done": null,
+      "blocked": false,
+      "blocked_reason": null,
+      "links": []
+    },
+    {
+      "id": "NX-110",
+      "title": "Ledger reconciliation job 10",
+      "team": "Alpha",
+      "type": "story",
+      "state": "In Progress",
+      "started": "2026-06-18",
+      "done": null,
+      "blocked": false,
+      "blocked_reason": null,
+      "links": []
+    },
+    {
+      "id": "NX-111",
+      "title": "Ledger reconciliation job 11",
+      "team": "Bravo",
+      "type": "story",
+      "state": "To Do",
+      "started": null,
+      "done": null,
+      "blocked": false,
+      "blocked_reason": null,
+      "links": []
+    },
+    {
+      "id": "NX-112",
+      "title": "Ledger reconciliation job 12",
+      "team": "Alpha",
+      "type": "story",
+      "state": "To Do",
+      "started": null,
+      "done": null,
+      "blocked": false,
+      "blocked_reason": null,
+      "links": []
+    },
+    {
+      "id": "NX-113",
+      "title": "Ledger reconciliation job 13",
+      "team": "Bravo",
+      "type": "story",
+      "state": "To Do",
+      "started": null,
+      "done": null,
+      "blocked": false,
+      "blocked_reason": null,
+      "links": []
+    },
+    {
+      "id": "NX-114",
+      "title": "Ledger reconciliation job 14",
+      "team": "Alpha",
+      "type": "story",
+      "state": "To Do",
+      "started": null,
+      "done": null,
+      "blocked": false,
+      "blocked_reason": null,
+      "links": []
+    },
+    {
+      "id": "NX-115",
+      "title": "Ledger reconciliation job 15",
+      "team": "Bravo",
+      "type": "story",
+      "state": "To Do",
+      "started": null,
+      "done": null,
+      "blocked": false,
+      "blocked_reason": null,
+      "links": []
+    },
+    {
+      "id": "NX-116",
+      "title": "Ledger reconciliation job 16",
+      "team": "Alpha",
+      "type": "story",
+      "state": "To Do",
+      "started": null,
+      "done": null,
+      "blocked": false,
+      "blocked_reason": null,
+      "links": []
+    },
+    {
+      "id": "NX-117",
+      "title": "Ledger reconciliation job 17",
+      "team": "Bravo",
+      "type": "story",
+      "state": "To Do",
+      "started": null,
+      "done": null,
+      "blocked": false,
+      "blocked_reason": null,
+      "links": []
+    },
+    {
+      "id": "NX-118",
+      "title": "Ledger reconciliation job 18",
+      "team": "Alpha",
+      "type": "story",
+      "state": "To Do",
+      "started": null,
+      "done": null,
+      "blocked": false,
+      "blocked_reason": null,
+      "links": []
+    },
+    {
+      "id": "NX-119",
+      "title": "Ledger reconciliation job 19",
+      "team": "Bravo",
+      "type": "story",
+      "state": "To Do",
+      "started": null,
+      "done": null,
+      "blocked": false,
+      "blocked_reason": null,
+      "links": []
+    },
+    {
+      "id": "NX-120",
+      "title": "Ledger reconciliation job 20",
+      "team": "Alpha",
+      "type": "story",
+      "state": "To Do",
+      "started": null,
+      "done": null,
+      "blocked": false,
+      "blocked_reason": null,
+      "links": []
+    },
+    {
+      "id": "NX-121",
+      "title": "Ledger reconciliation job 21",
+      "team": "Bravo",
+      "type": "story",
+      "state": "To Do",
+      "started": null,
+      "done": null,
+      "blocked": false,
+      "blocked_reason": null,
+      "links": []
+    },
+    {
+      "id": "NX-122",
+      "title": "Ledger reconciliation job 22",
+      "team": "Alpha",
+      "type": "story",
+      "state": "To Do",
+      "started": null,
+      "done": null,
+      "blocked": false,
+      "blocked_reason": null,
+      "links": []
+    },
+    {
+      "id": "NX-123",
+      "title": "Ledger reconciliation job 23",
+      "team": "Bravo",
+      "type": "story",
+      "state": "To Do",
+      "started": null,
+      "done": null,
+      "blocked": false,
+      "blocked_reason": null,
+      "links": []
+    }
+  ],
+  "standups": [
+    {
+      "speaker": "Dev Alpha",
+      "team": "Alpha",
+      "text": "Waiting on NX-201 for the settlement dispatcher NX-107. Still verifying local mocks."
+    },
+    {
+      "speaker": "Dev Bravo",
+      "team": "Bravo",
+      "text": "NX-201 is blocked by the gateway vendor; we ignore weekends in the estimate."
+    },
+    {
+      "speaker": "QA Charlie",
+      "team": "Charlie",
+      "text": "Finished regression suite for batch reports. Starting test plans tomorrow."
+    }
+  ],
+  "planted_risks": [
+    {
+      "kind": "dependency",
+      "item_ids": [
+        "NX-107",
+        "NX-201"
+      ],
+      "notes": "Cross-team dependency blocked upstream"
+    },
+    {
+      "kind": "blocked",
+      "item_ids": [
+        "NX-201"
+      ],
+      "notes": "Vendor gateway connector is blocked"
+    },
+    {
+      "kind": "goal_at_risk",
+      "item_ids": [],
+      "notes": "Sprint completion rate projects goal at risk"
+    }
+  ]
+}
